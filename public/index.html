@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>亚洲网转TXT</title>
+<style>body{font-family:-apple-system,"PingFang SC",sans-serif;background:#faf8f7;color:#2e2a28;margin:0;padding:28px 20px;line-height:1.9;max-width:640px;margin:auto}
+h1{font-size:24px}.btn{display:inline-block;background:linear-gradient(135deg,#f2c4d4,#d8c6ee);color:#5c4450;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:17px;margin:14px 0}
+.card{background:#fff;border:1px solid #f0e2de;border-radius:20px;padding:18px;margin:16px 0}
+code{background:#f6efed;padding:2px 8px;border-radius:8px;word-break:break-all}
+button{border:1px solid #eee0dc;background:#fff;border-radius:999px;padding:10px 18px;font-size:15px}</style></head><body>
+<h1>亚洲网 → TXT</h1>
+<p>亚洲网（AsianFanFics）有 Cloudflare 拦截，服务器抓不到章节，所以用你自己浏览器来抓——你能打开的章节，它就能转。</p>
+<div class="card"><b>手机用法（Safari）</b>
+<ol>
+<li>先把下面这个按钮存成书签：长按按钮 → 添加到书签，名字随便</li>
+<li>打开亚洲网某一章</li>
+<li>点地址栏，输入书签名字，点那个书签</li>
+<li>它会问下载几章：填 1 只下这章，填 10 就自动连下后面 10 章合并成一个 txt</li>
+</ol>
+<a class="btn" href="javascript:(function(){var s=document.createElement('script');s.src='https://aff-txt.vercel.app/aff.js?v='+Date.now();document.body.appendChild(s);})()">📥 亚洲网转TXT</a>
+<p style="color:#a08b84;font-size:14px">长按上面按钮存书签。如果长按没反应，复制下面代码，手动建书签把网址换成它：</p>
+<code id="code">javascript:(function(){var s=document.createElement('script');s.src='https://aff-txt.vercel.app/aff.js?v='+Date.now();document.body.appendChild(s);})()</code>
+<p><button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent);alert('已复制')">复制代码</button></p>
+</div>
+<div class="card"><b>说明</b><br>只抓你当前能打开的章节正文，存到手机「文件」里。批量时每章间隔一下，别一次填几百章，容易被亚洲网拦。</div>
+</body></html>
