@@ -1,22 +1,18 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>亚洲网转TXT</title>
-<style>body{font-family:-apple-system,"PingFang SC",sans-serif;background:#faf8f7;color:#2e2a28;margin:0;padding:28px 20px;line-height:1.9;max-width:640px;margin:auto}
-h1{font-size:24px}.btn{display:inline-block;background:linear-gradient(135deg,#f2c4d4,#d8c6ee);color:#5c4450;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:17px;margin:14px 0}
-.card{background:#fff;border:1px solid #f0e2de;border-radius:20px;padding:18px;margin:16px 0}
-code{background:#f6efed;padding:2px 8px;border-radius:8px;word-break:break-all}
-button{border:1px solid #eee0dc;background:#fff;border-radius:999px;padding:10px 18px;font-size:15px}</style></head><body>
-<h1>亚洲网 → TXT</h1>
-<p>亚洲网（AsianFanFics）有 Cloudflare 拦截，服务器抓不到章节，所以用你自己浏览器来抓——你能打开的章节，它就能转。</p>
-<div class="card"><b>手机用法（Safari）</b>
-<ol>
-<li>先把下面这个按钮存成书签：长按按钮 → 添加到书签，名字随便</li>
-<li>打开亚洲网某一章</li>
-<li>点地址栏，输入书签名字，点那个书签</li>
-<li>它会问下载几章：填 1 只下这章，填 10 就自动连下后面 10 章合并成一个 txt</li>
-</ol>
-<a class="btn" href="javascript:(function(){var s=document.createElement('script');s.src='https://aff-txt.vercel.app/aff.js?v='+Date.now();document.body.appendChild(s);})()">📥 亚洲网转TXT</a>
-<p style="color:#a08b84;font-size:14px">长按上面按钮存书签。如果长按没反应，复制下面代码，手动建书签把网址换成它：</p>
-<code id="code">javascript:(function(){var s=document.createElement('script');s.src='https://aff-txt.vercel.app/aff.js?v='+Date.now();document.body.appendChild(s);})()</code>
-<p><button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent);alert('已复制')">复制代码</button></p>
-</div>
-<div class="card"><b>说明</b><br>只抓你当前能打开的章节正文，存到手机「文件」里。批量时每章间隔一下，别一次填几百章，容易被亚洲网拦。</div>
-</body></html>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>亚洲网转TXT</title><style>body{font-family:-apple-system,sans-serif;max-width:640px;margin:0 auto;padding:20px;background:#fff;color:#111}h1{font-size:22px}textarea{width:100%;height:220px;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:16px}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:12px;font-size:16px;margin:8px 0}button{width:100%;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font-size:17px;margin:8px 0}button.sub{background:#f2f2f2;color:#111}p{color:#555;line-height:1.6}</style></head><body>
+<h1>亚洲网转 TXT</h1>
+<p>1. 在亚洲网打开一章，长按正文，全选，拷贝<br>2. 回到这里粘贴到框里，点「加入这一章」<br>3. 下一章重复，最后点「下载全部 TXT」</p>
+<input id="name" placeholder="书名（文件名，可不填）">
+<textarea id="t" placeholder="把一章正文粘贴到这里"></textarea>
+<button id="add">加入这一章</button>
+<button id="dl">下载全部 TXT</button>
+<button class="sub" id="clear">清空重来</button>
+<p id="s">已加入 0 章</p>
+<script>
+let chapters=JSON.parse(localStorage.getItem('ch')||'[]');
+const s=document.getElementById('s'),t=document.getElementById('t');
+function show(){s.textContent='已加入 '+chapters.length+' 章，共 '+chapters.join('').length+' 字';}
+show();
+document.getElementById('add').onclick=()=>{const v=t.value.trim();if(!v){alert('先粘贴正文');return;}chapters.push(v);localStorage.setItem('ch',JSON.stringify(chapters));t.value='';show();alert('已加入第 '+chapters.length+' 章，去复制下一章吧');};
+document.getElementById('dl').onclick=()=>{const v=t.value.trim();if(v){chapters.push(v);t.value='';}if(!chapters.length){alert('还没有内容');return;}const name=(document.getElementById('name').value.trim()||'novel').replace(/[\\/:*?"<>|]/g,'');const blob=new Blob([chapters.join('\n\n----------------\n\n')],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.txt';a.click();localStorage.setItem('ch',JSON.stringify(chapters));show();};
+document.getElementById('clear').onclick=()=>{if(confirm('清空已加入的章节？')){chapters=[];localStorage.removeItem('ch');show();}};
+</script></body></html>
